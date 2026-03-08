@@ -100,23 +100,27 @@
 
 /* ==========================================
    Semantic color tokens
+   Defined in @theme inline so Tailwind
+   auto-generates bg-*, text-*, border-*,
+   ring-* and /opacity variants for each.
    All stone/* refs auto-remap in dark mode.
    Only --color-surface (white) and
    --color-border-subtle (stone-100) need
    explicit dark overrides above.
    ========================================== */
 
-:root {
-  --color-bg:             var(--color-stone-50);
-  --color-surface:        white;
-  --color-border:         var(--color-stone-200);
-  --color-border-subtle:  var(--color-stone-100);
-  --color-text-strong:    var(--color-stone-900);
-  --color-text-secondary: var(--color-stone-600);
-  --color-text-muted:     var(--color-stone-500);
-  --color-text-subtle:    var(--color-stone-400);
-  --color-chip-bg:        var(--color-stone-100);
-  --color-chip-text:      var(--color-stone-500);
+@theme  {
+  --color-base:          var(--color-stone-50);
+  --color-surface:       white;
+  --color-border:        var(--color-stone-200);
+  --color-border-subtle: var(--color-stone-100);
+  --color-strong:        var(--color-stone-900);
+  --color-secondary:     var(--color-stone-600);
+  --color-muted:         var(--color-stone-500);
+  --color-subtle:        var(--color-stone-400);
+  --color-chip:          var(--color-stone-100);
+  --color-chip-fg:       var(--color-stone-500);
+  --color-accent:        transparent;
 }
 
 /* Enable cross-document view transitions — pure CSS, no JS */
@@ -198,68 +202,16 @@
 }
 
 /* ==========================================
-   Semantic utilities
-   ========================================== */
-
-@utility bg-base    { background-color: var(--color-bg); }
-@utility bg-surface { background-color: var(--color-surface); }
-@utility bg-inset   { background-color: color-mix(in oklch, var(--color-stone-100) 60%, transparent); }
-
-@utility text-strong    { color: var(--color-text-strong); }
-@utility text-secondary { color: var(--color-text-secondary); }
-@utility text-muted     { color: var(--color-text-muted); }
-@utility text-subtle    { color: var(--color-text-subtle); }
-
-@utility border-base   { border-color: var(--color-border); }
-@utility border-subtle { border-color: var(--color-border-subtle); }
-
-@utility divide-subtle {
-  & > :not([hidden]) ~ :not([hidden]) {
-    border-color: var(--color-border-subtle);
-  }
-}
-
-@utility chip {
-  background-color: var(--color-chip-bg);
-  color: var(--color-chip-text);
-}
-
-/* ==========================================
    Per-card accent color
-   Light palette (600): dark saturated, used on light surface
-   Dark palette (200):  light, used on dark surface via dark:card-*-200
    ========================================== */
 
-@utility card-teal-600 {
-  --color-accent: var(--color-teal-600);
-  --card-shadow-accent: oklch(from var(--color-teal-600) l c h / 0.18);
-}
-@utility card-sky-600 {
-  --color-accent: var(--color-sky-600);
-  --card-shadow-accent: oklch(from var(--color-sky-600) l c h / 0.18);
-}
-@utility card-amber-600 {
-  --color-accent: var(--color-amber-600);
-  --card-shadow-accent: oklch(from var(--color-amber-600) l c h / 0.18);
+@utility card-* {
+  --color-accent: --value(--color-*);
+  --card-shadow-accent: oklch(from var(--color-accent) l c h / 0.18);
 }
 
-@utility card-teal-200 {
-  --color-accent: var(--color-teal-200);
-  --card-shadow-accent: oklch(from var(--color-teal-200) l c h / 0.14);
-}
-@utility card-sky-200 {
-  --color-accent: var(--color-sky-200);
-  --card-shadow-accent: oklch(from var(--color-sky-200) l c h / 0.14);
-}
-@utility card-amber-200 {
-  --color-accent: var(--color-amber-200);
-  --card-shadow-accent: oklch(from var(--color-amber-200) l c h / 0.14);
-}
 
 /* Accent-aware utilities */
-@utility text-accent {
-  color: var(--color-accent);
-}
 @utility link-accent {
   color: var(--color-accent);
   transition: filter 150ms ease;
@@ -274,101 +226,105 @@
   }
 }
 
-/* Elevated card (floating surface effect) */
-.card {
-  box-shadow:
-    0 1px 2px rgb(0 0 0 / 0.04),
-    0 4px 16px rgb(0 0 0 / 0.06),
-    0 12px 40px rgb(0 0 0 / 0.04);
-  transition: box-shadow 320ms ease, transform 320ms ease, border-color 320ms ease;
-}
-.card:hover {
-  box-shadow:
-    0 2px 4px rgb(0 0 0 / 0.05),
-    0 12px 32px var(--card-shadow-accent, rgb(0 0 0 / 0.10)),
-    0 28px 72px var(--card-shadow-accent, rgb(0 0 0 / 0.08));
-  transform: translateY(-4px);
-  border-color: transparent !important;
-}
+@layer components {
+  /* Elevated card (floating surface effect) */
+  .card {
+    box-shadow:
+      0 1px 2px rgb(0 0 0 / 0.04),
+      0 4px 16px rgb(0 0 0 / 0.06),
+      0 12px 40px rgb(0 0 0 / 0.04);
+    transition: box-shadow 320ms ease, transform 320ms ease, border-color 320ms ease;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+  }
+  .card:hover {
+    box-shadow:
+      0 2px 4px rgb(0 0 0 / 0.05),
+      0 12px 32px var(--card-shadow-accent, rgb(0 0 0 / 0.10)),
+      0 28px 72px var(--card-shadow-accent, rgb(0 0 0 / 0.08));
+    transform: translateY(-4px);
+    border-color: transparent !important;
+  }
 
-/* Section heading decoration */
-.section-heading {
-  position: relative;
-  padding-bottom: 0.875rem;
-}
-.section-heading::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 2.5rem;
-  height: 2px;
-  background-color: var(--color-teal-500);
-  border-radius: 9999px;
-}
+  /* Section heading decoration */
+  .section-heading {
+    position: relative;
+    padding-bottom: 0.875rem;
+  }
+  .section-heading::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 2.5rem;
+    height: 2px;
+    background-color: var(--color-teal-500);
+    border-radius: 9999px;
+  }
 
-/* Timeline */
-.timeline-item {
-  position: relative;
-  padding-left: 2rem;
-  padding-bottom: 2.5rem;
-}
-.timeline-item::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.5rem;
-  bottom: 0;
-  width: 1px;
-  background-color: var(--color-stone-200);
-}
-.timeline-item:last-child::before {
-  display: none;
-}
-.timeline-item::after {
-  content: "";
-  position: absolute;
-  left: -0.3125rem;
-  top: 0.4375rem;
-  width: 0.625rem;
-  height: 0.625rem;
-  border-radius: 9999px;
-  background-color: var(--color-stone-300);
-  border: 2px solid var(--color-stone-50);
-}
+  /* Timeline */
+  .timeline-item {
+    position: relative;
+    padding-left: 2rem;
+    padding-bottom: 2.5rem;
+  }
+  .timeline-item::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.5rem;
+    bottom: 0;
+    width: 1px;
+    background-color: var(--color-stone-200);
+  }
+  .timeline-item:last-child::before {
+    display: none;
+  }
+  .timeline-item::after {
+    content: "";
+    position: absolute;
+    left: -0.3125rem;
+    top: 0.4375rem;
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 9999px;
+    background-color: var(--color-stone-300);
+    border: 2px solid var(--color-stone-50);
+  }
 
-/* Theme toggle button */
-.theme-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 1.75rem;
-  height: 1.75rem;
-  border-radius: 9999px;
-  transition: background-color 150ms, color 150ms;
-  cursor: pointer;
-  color: var(--color-stone-400);
-}
-.theme-btn:hover {
-  color: var(--color-stone-600);
-  background-color: var(--color-stone-200);
-}
-.theme-btn[aria-pressed="true"] {
-  background-color: white;
-  box-shadow: 0 1px 2px rgb(0 0 0 / 0.1), 0 0 0 1px rgb(0 0 0 / 0.05);
-  color: var(--color-stone-700);
-}
+  /* Theme toggle button */
+  .theme-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 9999px;
+    transition: background-color 150ms, color 150ms;
+    cursor: pointer;
+    color: var(--color-stone-400);
+  }
+  .theme-btn:hover {
+    color: var(--color-stone-600);
+    background-color: var(--color-stone-200);
+  }
+  .theme-btn[aria-pressed="true"] {
+    background-color: white;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.1), 0 0 0 1px rgb(0 0 0 / 0.05);
+    color: var(--color-stone-700);
+  }
 
-/* Dark mode: active theme button uses teal accent */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .theme-btn[aria-pressed="true"] {
+  /* Dark mode: active theme button uses teal accent */
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .theme-btn[aria-pressed="true"] {
+      background-color: oklch(0.432 0.095 185.018);
+      box-shadow: none;
+      color: oklch(0.984 0.014 180.72);
+    }
+  }
+  :root[data-theme="dark"] .theme-btn[aria-pressed="true"] {
     background-color: oklch(0.432 0.095 185.018);
     box-shadow: none;
     color: oklch(0.984 0.014 180.72);
   }
-}
-:root[data-theme="dark"] .theme-btn[aria-pressed="true"] {
-  background-color: oklch(0.432 0.095 185.018);
-  box-shadow: none;
-  color: oklch(0.984 0.014 180.72);
 }
