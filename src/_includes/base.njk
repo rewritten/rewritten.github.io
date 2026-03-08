@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% if title and title != 'Home' %}{{ title }} — {% endif %}Saverio Trioni</title>
+  <meta name="description" content="{{ description or 'Saverio Trioni — software crafter, mathematician, technical leader.' }}">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@oddbird/popover-polyfill@latest/dist/popover.min.js" defer></script>
+  <!-- Apply saved theme before paint to prevent flash -->
+  <script>
+    (function () {
+      var t = localStorage.getItem('theme');
+      if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
+    })();
+  </script>
+</head>
+<body class="bg-stone-50 text-stone-800 antialiased min-h-screen flex flex-col">
+
+  <nav data-nav class="sticky top-0 z-50 bg-stone-50/95 backdrop-blur-sm border-b border-stone-200/80">
+    <div class="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
+      <a href="/" class="font-black text-stone-900 text-xl tracking-tight hover:text-teal-600 transition-colors">ST</a>
+      <div class="flex items-center gap-1">
+        <a href="/work/"
+           class="px-3 py-1.5 text-sm rounded-lg transition-colors
+                  {% if '/work' in page.url %}text-teal-600 bg-teal-50 font-medium{% else %}text-stone-600 hover:text-stone-900 hover:bg-stone-100{% endif %}">
+          Work
+        </a>
+        <a href="/experience/"
+           class="px-3 py-1.5 text-sm rounded-lg transition-colors
+                  {% if '/experience' in page.url %}text-teal-600 bg-teal-50 font-medium{% else %}text-stone-600 hover:text-stone-900 hover:bg-stone-100{% endif %}">
+          Experience
+        </a>
+
+        <!-- Theme toggle -->
+        <div role="group" aria-label="Color theme" class="flex items-center gap-0.5 p-0.5 bg-stone-100 rounded-full ml-2">
+          <button class="theme-btn" data-theme-btn="light" aria-pressed="false" title="Light"
+                  onclick="setTheme('light')">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+            </svg>
+          </button>
+          <button class="theme-btn" data-theme-btn="system" aria-pressed="true" title="System"
+                  onclick="setTheme('system')">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="3" width="20" height="14" rx="2"/>
+              <path d="M8 21h8M12 17v4"/>
+            </svg>
+          </button>
+          <button class="theme-btn" data-theme-btn="dark" aria-pressed="false" title="Dark"
+                  onclick="setTheme('dark')">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+          </button>
+        </div>
+
+        <a href="mailto:saverio.trioni@gmail.com"
+           class="ml-2 px-4 py-1.5 text-sm bg-stone-900 text-stone-50 rounded-full hover:bg-teal-700 transition-colors font-medium">
+          Contact
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <main data-main class="flex-1">
+    {{ content | safe }}
+  </main>
+
+  <footer class="border-t border-stone-200 py-10 px-6 mt-auto">
+    <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-4 text-sm text-stone-500">
+      <p class="font-medium text-stone-700">Saverio Trioni</p>
+      <div class="flex flex-wrap gap-x-6 gap-y-2">
+        <a href="mailto:saverio.trioni@gmail.com" class="hover:text-teal-600 transition-colors">saverio.trioni@gmail.com</a>
+        <a href="tel:+34646840883" class="hover:text-teal-600 transition-colors">+34 646 840 883</a>
+        <a href="https://github.com/rewritten" class="hover:text-teal-600 transition-colors">GitHub</a>
+        <a href="https://www.linkedin.com/in/saveriotrioni" class="hover:text-teal-600 transition-colors">LinkedIn</a>
+        <a href="https://stackoverflow.com/users/384417/saverio" class="hover:text-amber-600 transition-colors">Stack Overflow</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function setTheme(t) {
+      if (t === 'system') {
+        delete document.documentElement.dataset.theme;
+        localStorage.removeItem('theme');
+      } else {
+        document.documentElement.dataset.theme = t;
+        localStorage.setItem('theme', t);
+      }
+      document.querySelectorAll('[data-theme-btn]').forEach(function (btn) {
+        btn.setAttribute('aria-pressed', btn.dataset.themeBtn === t ? 'true' : 'false');
+      });
+    }
+
+    // Sync button state to saved preference on load
+    (function () {
+      var t = localStorage.getItem('theme') || 'system';
+      document.querySelectorAll('[data-theme-btn]').forEach(function (btn) {
+        btn.setAttribute('aria-pressed', btn.dataset.themeBtn === t ? 'true' : 'false');
+      });
+    })();
+  </script>
+
+</body>
+</html>

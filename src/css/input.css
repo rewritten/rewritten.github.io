@@ -1,0 +1,374 @@
+@import "tailwindcss";
+
+@source "../**/*.njk";
+@source "../**/*.html";
+
+/* ==========================================
+   Custom dark variant
+   Matches: system dark (unless forced light)
+            OR explicit data-theme="dark"
+   ========================================== */
+
+@custom-variant dark {
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme=light]) & { @slot; }
+  }
+  :root[data-theme=dark] & { @slot; }
+}
+
+/* ==========================================
+   Dark mode color scale remapping
+   Tailwind 4 utilities use CSS variables,
+   so overriding them here themes everything.
+   ========================================== */
+
+:root {
+  color-scheme: light;
+}
+
+/* System preference */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    /* Stone — fully inverted */
+    --color-stone-50:  oklch(0.147 0.004 49.25);
+    --color-stone-100: oklch(0.216 0.006 56.043);
+    --color-stone-200: oklch(0.268 0.007 34.298);
+    --color-stone-300: oklch(0.374 0.01 67.558);
+    --color-stone-400: oklch(0.444 0.011 73.639);
+    --color-stone-600: oklch(0.709 0.01 56.259);
+    --color-stone-700: oklch(0.869 0.005 56.366);
+    --color-stone-800: oklch(0.923 0.003 48.717);
+    --color-stone-900: oklch(0.97 0.001 106.424);
+    --color-stone-950: oklch(0.985 0.001 106.424);
+    /* Teal — shift lighter */
+    --color-teal-50:  oklch(0.2 0.042 178.64);
+    --color-teal-100: oklch(0.307 0.054 180.14);
+    --color-teal-300: oklch(0.517 0.112 184.704);
+    --color-teal-600: oklch(0.745 0.16 183.61);
+    --color-teal-700: oklch(0.633 0.145 185.544);
+    /* Sky — shift lighter */
+    --color-sky-50:  oklch(0.293 0.066 243.157);
+    --color-sky-100: oklch(0.391 0.09 251.316);
+    --color-sky-300: oklch(0.588 0.169 253.423);
+    --color-sky-600: oklch(0.746 0.16 232.661);
+    --color-sky-700: oklch(0.828 0.111 230.318);
+    /* Amber — shift lighter */
+    --color-amber-50:  oklch(0.279 0.077 54.476);
+    --color-amber-100: oklch(0.322 0.098 64.508);
+    --color-amber-500: oklch(0.828 0.189 84.429);
+    --color-amber-600: oklch(0.828 0.189 84.429);
+    --color-amber-700: oklch(0.828 0.189 84.429);
+    /* Semantic surface overrides (white/stone-100 don't auto-flip) */
+    --color-surface: var(--color-stone-100);
+    --color-border-subtle: var(--color-stone-200);
+  }
+}
+
+/* Explicit dark selection */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-stone-50:  oklch(0.147 0.004 49.25);
+  --color-stone-100: oklch(0.216 0.006 56.043);
+  --color-stone-200: oklch(0.268 0.007 34.298);
+  --color-stone-300: oklch(0.374 0.01 67.558);
+  --color-stone-400: oklch(0.444 0.011 73.639);
+  --color-stone-600: oklch(0.709 0.01 56.259);
+  --color-stone-700: oklch(0.869 0.005 56.366);
+  --color-stone-800: oklch(0.923 0.003 48.717);
+  --color-stone-900: oklch(0.97 0.001 106.424);
+  --color-stone-950: oklch(0.985 0.001 106.424);
+  --color-teal-50:  oklch(0.2 0.042 178.64);
+  --color-teal-100: oklch(0.307 0.054 180.14);
+  --color-teal-300: oklch(0.517 0.112 184.704);
+  --color-teal-600: oklch(0.745 0.16 183.61);
+  --color-teal-700: oklch(0.633 0.145 185.544);
+  --color-sky-50:  oklch(0.293 0.066 243.157);
+  --color-sky-100: oklch(0.391 0.09 251.316);
+  --color-sky-300: oklch(0.588 0.169 253.423);
+  --color-sky-600: oklch(0.746 0.16 232.661);
+  --color-sky-700: oklch(0.828 0.111 230.318);
+  --color-amber-50:  oklch(0.279 0.077 54.476);
+  --color-amber-100: oklch(0.322 0.098 64.508);
+  --color-amber-500: oklch(0.828 0.189 84.429);
+  --color-amber-600: oklch(0.828 0.189 84.429);
+  --color-amber-700: oklch(0.828 0.189 84.429);
+  /* Semantic surface overrides */
+  --color-surface: var(--color-stone-100);
+  --color-border-subtle: var(--color-stone-200);
+}
+
+/* ==========================================
+   Semantic color tokens
+   All stone/* refs auto-remap in dark mode.
+   Only --color-surface (white) and
+   --color-border-subtle (stone-100) need
+   explicit dark overrides above.
+   ========================================== */
+
+:root {
+  --color-bg:             var(--color-stone-50);
+  --color-surface:        white;
+  --color-border:         var(--color-stone-200);
+  --color-border-subtle:  var(--color-stone-100);
+  --color-text-strong:    var(--color-stone-900);
+  --color-text-secondary: var(--color-stone-600);
+  --color-text-muted:     var(--color-stone-500);
+  --color-text-subtle:    var(--color-stone-400);
+  --color-chip-bg:        var(--color-stone-100);
+  --color-chip-text:      var(--color-stone-500);
+}
+
+/* Enable cross-document view transitions — pure CSS, no JS */
+@view-transition {
+  navigation: auto;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* View transition animations */
+::view-transition-old(main-content) {
+  animation: 220ms ease both vt-slide-out;
+}
+::view-transition-new(main-content) {
+  animation: 220ms ease both vt-slide-in;
+}
+::view-transition-old(site-nav),
+::view-transition-new(site-nav) {
+  animation: none;
+}
+
+@keyframes vt-slide-out {
+  to { opacity: 0; transform: translateY(-6px); }
+}
+@keyframes vt-slide-in {
+  from { opacity: 0; transform: translateY(6px); }
+}
+
+/* Popover / modal */
+[popover] {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  border: none;
+  padding: 0;
+  max-width: min(92vw, 44rem);
+  width: 100%;
+  max-height: min(88vh, 680px);
+  height: fit-content;
+  border-radius: 1.5rem;
+  box-shadow: 0 32px 80px rgb(0 0 0 / 0.22);
+  overflow-y: auto;
+  background-color: var(--color-surface);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) [popover] {
+    box-shadow: 0 32px 80px rgb(0 0 0 / 0.6);
+  }
+}
+:root[data-theme="dark"] [popover] {
+  box-shadow: 0 32px 80px rgb(0 0 0 / 0.6);
+}
+
+[popover]::backdrop {
+  background: rgb(28 25 23 / 0.55);
+  backdrop-filter: blur(8px);
+}
+
+/* Lock page scroll and kill card hover while any popover is open.
+   Two selectors: native :popover-open and the polyfill's .\:popover-open class. */
+:root:has(:popover-open),
+:root:has(.\:popover-open) {
+  overflow: hidden;
+}
+
+:has(:popover-open) .card,
+:has(.\:popover-open) .card {
+  pointer-events: none;
+  transform: none !important;
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.04),
+    0 4px 16px rgb(0 0 0 / 0.06),
+    0 12px 40px rgb(0 0 0 / 0.04) !important;
+}
+
+/* ==========================================
+   Semantic utilities
+   ========================================== */
+
+@utility bg-base    { background-color: var(--color-bg); }
+@utility bg-surface { background-color: var(--color-surface); }
+@utility bg-inset   { background-color: color-mix(in oklch, var(--color-stone-100) 60%, transparent); }
+
+@utility text-strong    { color: var(--color-text-strong); }
+@utility text-secondary { color: var(--color-text-secondary); }
+@utility text-muted     { color: var(--color-text-muted); }
+@utility text-subtle    { color: var(--color-text-subtle); }
+
+@utility border-base   { border-color: var(--color-border); }
+@utility border-subtle { border-color: var(--color-border-subtle); }
+
+@utility divide-subtle {
+  & > :not([hidden]) ~ :not([hidden]) {
+    border-color: var(--color-border-subtle);
+  }
+}
+
+@utility chip {
+  background-color: var(--color-chip-bg);
+  color: var(--color-chip-text);
+}
+
+/* ==========================================
+   Per-card accent color
+   Light palette (600): dark saturated, used on light surface
+   Dark palette (200):  light, used on dark surface via dark:card-*-200
+   ========================================== */
+
+@utility card-teal-600 {
+  --color-accent: var(--color-teal-600);
+  --card-shadow-accent: oklch(from var(--color-teal-600) l c h / 0.18);
+}
+@utility card-sky-600 {
+  --color-accent: var(--color-sky-600);
+  --card-shadow-accent: oklch(from var(--color-sky-600) l c h / 0.18);
+}
+@utility card-amber-600 {
+  --color-accent: var(--color-amber-600);
+  --card-shadow-accent: oklch(from var(--color-amber-600) l c h / 0.18);
+}
+
+@utility card-teal-200 {
+  --color-accent: var(--color-teal-200);
+  --card-shadow-accent: oklch(from var(--color-teal-200) l c h / 0.14);
+}
+@utility card-sky-200 {
+  --color-accent: var(--color-sky-200);
+  --card-shadow-accent: oklch(from var(--color-sky-200) l c h / 0.14);
+}
+@utility card-amber-200 {
+  --color-accent: var(--color-amber-200);
+  --card-shadow-accent: oklch(from var(--color-amber-200) l c h / 0.14);
+}
+
+/* Accent-aware utilities */
+@utility text-accent {
+  color: var(--color-accent);
+}
+@utility link-accent {
+  color: var(--color-accent);
+  transition: filter 150ms ease;
+  &:hover {
+    filter: brightness(0.82);
+  }
+}
+@utility card-focus-btn {
+  &:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+/* Elevated card (floating surface effect) */
+.card {
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.04),
+    0 4px 16px rgb(0 0 0 / 0.06),
+    0 12px 40px rgb(0 0 0 / 0.04);
+  transition: box-shadow 320ms ease, transform 320ms ease, border-color 320ms ease;
+}
+.card:hover {
+  box-shadow:
+    0 2px 4px rgb(0 0 0 / 0.05),
+    0 12px 32px var(--card-shadow-accent, rgb(0 0 0 / 0.10)),
+    0 28px 72px var(--card-shadow-accent, rgb(0 0 0 / 0.08));
+  transform: translateY(-4px);
+  border-color: transparent !important;
+}
+
+/* Section heading decoration */
+.section-heading {
+  position: relative;
+  padding-bottom: 0.875rem;
+}
+.section-heading::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 2.5rem;
+  height: 2px;
+  background-color: var(--color-teal-500);
+  border-radius: 9999px;
+}
+
+/* Timeline */
+.timeline-item {
+  position: relative;
+  padding-left: 2rem;
+  padding-bottom: 2.5rem;
+}
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.5rem;
+  bottom: 0;
+  width: 1px;
+  background-color: var(--color-stone-200);
+}
+.timeline-item:last-child::before {
+  display: none;
+}
+.timeline-item::after {
+  content: "";
+  position: absolute;
+  left: -0.3125rem;
+  top: 0.4375rem;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 9999px;
+  background-color: var(--color-stone-300);
+  border: 2px solid var(--color-stone-50);
+}
+
+/* Theme toggle button */
+.theme-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 9999px;
+  transition: background-color 150ms, color 150ms;
+  cursor: pointer;
+  color: var(--color-stone-400);
+}
+.theme-btn:hover {
+  color: var(--color-stone-600);
+  background-color: var(--color-stone-200);
+}
+.theme-btn[aria-pressed="true"] {
+  background-color: white;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.1), 0 0 0 1px rgb(0 0 0 / 0.05);
+  color: var(--color-stone-700);
+}
+
+/* Dark mode: active theme button uses teal accent */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-btn[aria-pressed="true"] {
+    background-color: oklch(0.432 0.095 185.018);
+    box-shadow: none;
+    color: oklch(0.984 0.014 180.72);
+  }
+}
+:root[data-theme="dark"] .theme-btn[aria-pressed="true"] {
+  background-color: oklch(0.432 0.095 185.018);
+  box-shadow: none;
+  color: oklch(0.984 0.014 180.72);
+}
