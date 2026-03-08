@@ -1,7 +1,28 @@
+---
+permalink: /css/styles.css
+---
 @import "tailwindcss";
 
 @source "../**/*.njk";
 @source "../**/*.html";
+
+/* ==========================================
+   Semantic color tokens (DaisyUI naming)
+   Light values defined here; dark values
+   overridden directly above.
+   ========================================== */
+
+@theme  {
+  --color-base-100:        var(--color-taupe-100);
+  --color-base-200:        var(--color-taupe-200);
+  --color-base-300:        var(--color-taupe-300);
+  --color-base-content:    var(--color-taupe-800);
+  --color-neutral:         var(--color-taupe-200);
+  --color-neutral-content: var(--color-taupe-600);
+  --color-muted:           var(--color-taupe-600);
+  --color-accent:          var(--color-teal-600);
+}
+
 
 /* ==========================================
    Custom dark variant
@@ -17,111 +38,44 @@
 }
 
 /* ==========================================
-   Dark mode color scale remapping
-   Tailwind 4 utilities use CSS variables,
-   so overriding them here themes everything.
+   Dark mode semantic overrides
+   Direct values — opposite scale than the light mode.
    ========================================== */
 
-:root {
+:root { 
   color-scheme: light;
+  accent-color: var(--color-accent);
 }
 
 /* System preference */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    /* Stone — fully inverted */
-    --color-stone-50:  oklch(0.147 0.004 49.25);
-    --color-stone-100: oklch(0.216 0.006 56.043);
-    --color-stone-200: oklch(0.268 0.007 34.298);
-    --color-stone-300: oklch(0.374 0.01 67.558);
-    --color-stone-400: oklch(0.444 0.011 73.639);
-    --color-stone-600: oklch(0.709 0.01 56.259);
-    --color-stone-700: oklch(0.869 0.005 56.366);
-    --color-stone-800: oklch(0.923 0.003 48.717);
-    --color-stone-900: oklch(0.97 0.001 106.424);
-    --color-stone-950: oklch(0.985 0.001 106.424);
-    /* Teal — shift lighter */
-    --color-teal-50:  oklch(0.2 0.042 178.64);
-    --color-teal-100: oklch(0.307 0.054 180.14);
-    --color-teal-300: oklch(0.517 0.112 184.704);
-    --color-teal-600: oklch(0.745 0.16 183.61);
-    --color-teal-700: oklch(0.633 0.145 185.544);
-    /* Sky — shift lighter */
-    --color-sky-50:  oklch(0.293 0.066 243.157);
-    --color-sky-100: oklch(0.391 0.09 251.316);
-    --color-sky-300: oklch(0.588 0.169 253.423);
-    --color-sky-600: oklch(0.746 0.16 232.661);
-    --color-sky-700: oklch(0.828 0.111 230.318);
-    /* Amber — shift lighter */
-    --color-amber-50:  oklch(0.279 0.077 54.476);
-    --color-amber-100: oklch(0.322 0.098 64.508);
-    --color-amber-500: oklch(0.828 0.189 84.429);
-    --color-amber-600: oklch(0.828 0.189 84.429);
-    --color-amber-700: oklch(0.828 0.189 84.429);
-    /* Semantic surface overrides (white/stone-100 don't auto-flip) */
-    --color-surface: var(--color-stone-100);
-    --color-border-subtle: var(--color-stone-200);
+    --color-base-100:        var(--color-taupe-900);
+    --color-base-200:        var(--color-taupe-800);
+    --color-base-300:        var(--color-taupe-700);
+    --color-base-content:    var(--color-taupe-200);
+    --color-neutral:         var(--color-taupe-800);
+    --color-neutral-content: var(--color-taupe-300);
+    --color-muted:           var(--color-taupe-400);
+    --color-accent:          var(--color-teal-400);
   }
 }
 
 /* Explicit dark selection */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --color-stone-50:  oklch(0.147 0.004 49.25);
-  --color-stone-100: oklch(0.216 0.006 56.043);
-  --color-stone-200: oklch(0.268 0.007 34.298);
-  --color-stone-300: oklch(0.374 0.01 67.558);
-  --color-stone-400: oklch(0.444 0.011 73.639);
-  --color-stone-600: oklch(0.709 0.01 56.259);
-  --color-stone-700: oklch(0.869 0.005 56.366);
-  --color-stone-800: oklch(0.923 0.003 48.717);
-  --color-stone-900: oklch(0.97 0.001 106.424);
-  --color-stone-950: oklch(0.985 0.001 106.424);
-  --color-teal-50:  oklch(0.2 0.042 178.64);
-  --color-teal-100: oklch(0.307 0.054 180.14);
-  --color-teal-300: oklch(0.517 0.112 184.704);
-  --color-teal-600: oklch(0.745 0.16 183.61);
-  --color-teal-700: oklch(0.633 0.145 185.544);
-  --color-sky-50:  oklch(0.293 0.066 243.157);
-  --color-sky-100: oklch(0.391 0.09 251.316);
-  --color-sky-300: oklch(0.588 0.169 253.423);
-  --color-sky-600: oklch(0.746 0.16 232.661);
-  --color-sky-700: oklch(0.828 0.111 230.318);
-  --color-amber-50:  oklch(0.279 0.077 54.476);
-  --color-amber-100: oklch(0.322 0.098 64.508);
-  --color-amber-500: oklch(0.828 0.189 84.429);
-  --color-amber-600: oklch(0.828 0.189 84.429);
-  --color-amber-700: oklch(0.828 0.189 84.429);
-  /* Semantic surface overrides */
-  --color-surface: var(--color-stone-100);
-  --color-border-subtle: var(--color-stone-200);
+  --color-base-100:        var(--color-taupe-900);
+  --color-base-200:        var(--color-taupe-800);
+  --color-base-300:        var(--color-taupe-700);
+  --color-base-content:    var(--color-taupe-200);
+  --color-neutral:         var(--color-taupe-800);
+  --color-neutral-content: var(--color-taupe-300);
+  --color-muted:           var(--color-taupe-400);
+  --color-accent:          var(--color-teal-400);
 }
 
-/* ==========================================
-   Semantic color tokens
-   Defined in @theme inline so Tailwind
-   auto-generates bg-*, text-*, border-*,
-   ring-* and /opacity variants for each.
-   All stone/* refs auto-remap in dark mode.
-   Only --color-surface (white) and
-   --color-border-subtle (stone-100) need
-   explicit dark overrides above.
-   ========================================== */
 
-@theme  {
-  --color-base:          var(--color-stone-50);
-  --color-surface:       white;
-  --color-border:        var(--color-stone-200);
-  --color-border-subtle: var(--color-stone-100);
-  --color-strong:        var(--color-stone-900);
-  --color-secondary:     var(--color-stone-600);
-  --color-muted:         var(--color-stone-500);
-  --color-subtle:        var(--color-stone-400);
-  --color-chip:          var(--color-stone-100);
-  --color-chip-fg:       var(--color-stone-500);
-  --color-accent:        transparent;
-}
 
 /* Enable cross-document view transitions — pure CSS, no JS */
 @view-transition {
@@ -134,7 +88,7 @@
   }
 }
 
-/* View transition animations */
+/* View transition animations, where supported */
 ::view-transition-old(main-content) {
   animation: 220ms ease both vt-slide-out;
 }
@@ -167,7 +121,7 @@
   border-radius: 1.5rem;
   box-shadow: 0 32px 80px rgb(0 0 0 / 0.22);
   overflow-y: auto;
-  background-color: var(--color-surface);
+  background-color: var(--color-base-200);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -205,25 +159,16 @@
    Per-card accent color
    ========================================== */
 
-@utility card-* {
-  --color-accent: --value(--color-*);
-  --card-shadow-accent: oklch(from var(--color-accent) l c h / 0.18);
-}
-
-
-/* Accent-aware utilities */
-@utility link-accent {
+li::marker {
   color: var(--color-accent);
-  transition: filter 150ms ease;
-  &:hover {
-    filter: brightness(0.82);
-  }
 }
-@utility card-focus-btn {
-  &:focus-visible {
-    outline: 2px solid var(--color-accent);
-    outline-offset: 2px;
-  }
+
+@utility list-arrow {
+  list-style-type: "→ ";
+}
+
+@utility accent-* {
+  --color-accent: --value(--color-*);
 }
 
 @layer components {
@@ -234,14 +179,15 @@
       0 4px 16px rgb(0 0 0 / 0.06),
       0 12px 40px rgb(0 0 0 / 0.04);
     transition: box-shadow 320ms ease, transform 320ms ease, border-color 320ms ease;
-    background-color: var(--color-surface);
-    border: 1px solid var(--color-border);
+    background-color: var(--color-base-200);
+    border: 1px solid var(--color-base-300);
   }
   .card:hover {
+    --shadow-color: oklch(from var(--color-accent) l c h / 0.18);
     box-shadow:
       0 2px 4px rgb(0 0 0 / 0.05),
-      0 12px 32px var(--card-shadow-accent, rgb(0 0 0 / 0.10)),
-      0 28px 72px var(--card-shadow-accent, rgb(0 0 0 / 0.08));
+      0 12px 32px var(--shadow-color, rgb(0 0 0 / 0.10)),
+      0 28px 72px var(--shadow-color, rgb(0 0 0 / 0.08));
     transform: translateY(-4px);
     border-color: transparent !important;
   }

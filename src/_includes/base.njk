@@ -16,25 +16,25 @@
     })();
   </script>
 </head>
-<body class="bg-stone-50 text-stone-800 antialiased min-h-screen flex flex-col">
+<body class="bg-base-100 text-base-content antialiased min-h-screen flex flex-col">
 
-  <nav data-nav class="sticky top-0 z-50 bg-stone-50/95 backdrop-blur-sm border-b border-stone-200/80">
+  <nav data-nav class="sticky top-0 z-50 bg-base-100/95 backdrop-blur-sm border-b border-base-300/80">
     <div class="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
-      <a href="/" class="font-black text-stone-900 text-xl tracking-tight hover:text-teal-600 transition-colors">ST</a>
+      <a href="/" class="font-black text-base-content text-xl tracking-tight hover:text-teal-600 transition-colors">ST</a>
       <div class="flex items-center gap-1">
         <a href="/work/"
            class="px-3 py-1.5 text-sm rounded-lg transition-colors
-                  {% if '/work' in page.url %}text-teal-600 bg-teal-50 font-medium{% else %}text-stone-600 hover:text-stone-900 hover:bg-stone-100{% endif %}">
+                  {% if '/work' in page.url %}text-teal-600 bg-teal-50 font-medium{% else %}text-muted hover:text-base-content hover:bg-neutral{% endif %}">
           Work
         </a>
         <a href="/experience/"
            class="px-3 py-1.5 text-sm rounded-lg transition-colors
-                  {% if '/experience' in page.url %}text-teal-600 bg-teal-50 font-medium{% else %}text-stone-600 hover:text-stone-900 hover:bg-stone-100{% endif %}">
+                  {% if '/experience' in page.url %}text-teal-600 bg-teal-50 font-medium{% else %}text-muted hover:text-base-content hover:bg-neutral{% endif %}">
           Experience
         </a>
 
         <!-- Theme toggle -->
-        <div role="group" aria-label="Color theme" class="flex items-center gap-0.5 p-0.5 bg-stone-100 rounded-full ml-2">
+        <div role="group" aria-label="Color theme" class="flex items-center gap-0.5 p-0.5 bg-neutral rounded-full ml-2">
           <button class="theme-btn" data-theme-btn="light" aria-pressed="false" title="Light"
                   onclick="setTheme('light')">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
@@ -58,7 +58,7 @@
         </div>
 
         <a href="mailto:saverio.trioni@gmail.com"
-           class="ml-2 px-4 py-1.5 text-sm bg-stone-900 text-stone-50 rounded-full hover:bg-teal-700 transition-colors font-medium">
+           class="ml-2 px-4 py-1.5 text-sm bg-base-content text-base-100 rounded-full hover:bg-teal-700 transition-colors font-medium">
           Contact
         </a>
       </div>
@@ -69,15 +69,15 @@
     {{ content | safe }}
   </main>
 
-  <footer class="border-t border-stone-200 py-10 px-6 mt-auto">
-    <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-4 text-sm text-stone-500">
-      <p class="font-medium text-stone-700">Saverio Trioni</p>
+  <footer class="border-t border-base-300 py-10 px-6 mt-auto">
+    <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-4 text-sm text-neutral-content">
+      <p class="font-medium text-muted">Saverio Trioni</p>
       <div class="flex flex-wrap gap-x-6 gap-y-2">
         <a href="mailto:saverio.trioni@gmail.com" class="hover:text-teal-600 transition-colors">saverio.trioni@gmail.com</a>
         <a href="tel:+34646840883" class="hover:text-teal-600 transition-colors">+34 646 840 883</a>
-        <a href="https://github.com/rewritten" class="hover:text-teal-600 transition-colors">GitHub</a>
-        <a href="https://www.linkedin.com/in/saveriotrioni" class="hover:text-teal-600 transition-colors">LinkedIn</a>
-        <a href="https://stackoverflow.com/users/384417/saverio" class="hover:text-amber-600 transition-colors">Stack Overflow</a>
+        <a href="https://github.com/rewritten" class="hover:text-teal-600 transition-colors" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/saveriotrioni" class="hover:text-teal-600 transition-colors" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://stackoverflow.com/users/384417/saverio" class="hover:text-amber-600 transition-colors" target="_blank" rel="noopener noreferrer">Stack Overflow</a>
       </div>
     </div>
   </footer>

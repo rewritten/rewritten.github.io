@@ -2,18 +2,16 @@
   "name": "portfolio",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "scripts": {
-    "build:css": "tailwindcss -i src/css/input.css -o src/css/styles.css --minify",
-    "build:11ty": "eleventy",
-    "build": "npm run build:css && npm run build:11ty",
-    "start:css": "tailwindcss -i src/css/input.css -o src/css/styles.css --watch",
-    "start:11ty": "eleventy --serve --incremental",
-    "start": "npm run build:css && concurrently \"npm run start:css\" \"npm run start:11ty\""
+    "build": "eleventy",
+    "start": "eleventy --serve"
   },
   "devDependencies": {
     "@11ty/eleventy": "^3.0.0",
-    "@tailwindcss/cli": "^4.0.0",
-    "concurrently": "^9.0.0",
+    "@tailwindcss/postcss": "^4.0.0",
+    "cssnano": "^7.0.0",
+    "postcss": "^8.0.0",
     "tailwindcss": "^4.0.0"
   }
 }
